@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <form method="POST" action="/">
+    <input name="text" value="{{.Input}}">
+    <select name="banner">
+      <option {{if eq .Banner "standard"}}selected{{end}}>standard</option>
+      <option {{if eq .Banner "shadow"}}selected{{end}}>shadow</option>
+    </select>
+    <button>Render</button>
+  </form>
+
+  {{if .Output}}
+  <pre>{{.Output}}</pre>
+  {{end}}
+</body>
+</html>
