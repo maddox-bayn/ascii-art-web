@@ -1,17 +1,27 @@
 <!DOCTYPE html>
 <html>
-<body>
-  <form method="POST" action="/">
-    <input name="text" value="{{.Input}}">
-    <select name="banner">
-      <option {{if eq .Banner "standard"}}selected{{end}}>standard</option>
-      <option {{if eq .Banner "shadow"}}selected{{end}}>shadow</option>
-    </select>
-    <button>Render</button>
-  </form>
+    <head>
+        <title>Go Template</title>
+    </head>
+    <body>
+       
+        <center>
+             <h2>ASCII-ART GENERATOR</h2><BR></BR>
+            <form action="/ascii-art" method="post">
+                <textarea name="userinput" id="browserdata" placeholder="Enter text to be generated" rows="20" cols="30">{{.Input}}</textarea><br><br>
+                <select name="banner" id="banner">
+                    <option value="standard" {{if eq .Banner  "standard"}} selected {{end}}>standard</option>
+                    <option value="shadow" {{if eq .Banner  "shadow"}} selected {{end}}>shadow</option>
+                    <option value="thinkertoy" {{if eq .Banner "thinkertoy"}} selected {{end}}>thinkertoy</option>
+                </select>
+                <input type="submit" value="submit">
+            </form>
 
-  {{if .Output}}
-  <pre>{{.Output}}</pre>
-  {{end}}
-</body>
+            {{ if .Ascii_art }}
+            <div>
+                    <pre>{{ .Ascii_art }}</pre>
+            </div>
+            {{end}}
+        </center>
+    </body>
 </html>

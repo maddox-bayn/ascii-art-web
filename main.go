@@ -1,42 +1,46 @@
 package main
 
 import (
+	"fmt"
 	"html/template"
 	"log"
 	"net/http"
 )
 
-// Parse ONCE at startup — not inside the handler!
-var tmpl = template.Must(
-	template.ParseFiles("templates/index.html"),
-)
-
 type PageData struct {
-	Input  string
-	Output string
-	Banner string
+	Input     string
+	Ascii_art string
+	Banner    string
 }
 
-func handler(w http.ResponseWriter, r *http.Request) {
-	input := r.FormValue("text")
-	banner := r.FormValue("banner") // "standard", "shadow"
+func HandleHome(w http.ResponseWriter,
+	r *http.Request) {
+	tmpl.Execute(w, nil)
+}
 
-	// your ascii-art logic here
-	output := renderASCII(input, banner)
-
+func HandleAscii(w http.ResponseWriter, r *http.Request) {
+	input := r.FormValue("userinput")
+	banner := r.FormValue("banner")
+	Ascii_art, err := ProcesAscii(input, banner)
+	if err != nil {
+		http.Error(w, "500 Internal Sever Error: ", http.StatusInternalServerError)
+	}
 	data := PageData{
-		Input:  input,
-		Output: output,
-		Banner: banner,
+		Input:     input,
+		Banner:    banner,
+		Ascii_art: Ascii_art,
 	}
-
-	// Execute writes directly to the ResponseWriter
-	if err := tmpl.Execute(w, data); err != nil {
-		http.Error(w, err.Error(), 500)
-	}
+	tmpl.Execute(w, data)
 }
+
+var tmpl *template.Template
 
 func main() {
-	http.HandleFunc("/", handler)
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	tmpl = template.Must(tmpl.ParseFiles("index.html"))
+	http.HandleFunc("/", HandleHome)
+	http.HandleFunc("/ascii-art", HandleAscii)
+	fmt.Println("Starting sever on localhost port :8080")
+	if err := http.ListenAndServe(":8080", nil); err != nil {
+		log.Fatal(err)
+	}
 }
