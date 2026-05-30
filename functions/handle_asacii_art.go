@@ -1,4 +1,4 @@
-package main
+package functions
 
 import (
 	"fmt"
@@ -37,8 +37,13 @@ func renderASCIIto2D(ascii_lines []string) [][]string {
 func drawASCII(input string, asciiTable [][]string) string {
 	var b strings.Builder
 	var result strings.Builder
+	input = strings.ReplaceAll(input, "\r", "")
 	splitedInput := strings.Split(input, "\n")
 	for _, word := range splitedInput {
+		if word == "" {
+			result.WriteString("\n")
+			continue
+		}
 		for i := 0; i < 8; i++ {
 			for _, char := range word {
 				b.WriteString(asciiTable[char-32][i])
