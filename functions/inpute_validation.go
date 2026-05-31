@@ -1,6 +1,9 @@
 package functions
 
-import "strings"
+import (
+	"net/http"
+	"strings"
+)
 
 func ValideInput(input string) bool {
 	input = strings.ReplaceAll(input, "\r", "")
@@ -11,4 +14,14 @@ func ValideInput(input string) bool {
 		}
 	}
 	return true
+}
+
+func ValidateInput(w http.ResponseWriter, input string) bool {
+	if input == "" {
+		http.
+	}
+	if !ValideInput(input) {
+		http.Error(w, "400 | Bad Request: Invalid Input. Input must be printable ascii-character in range 32-126", http.StatusBadRequest)
+		return false
+	}
 }

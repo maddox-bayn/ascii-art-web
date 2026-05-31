@@ -12,6 +12,24 @@ type PageData struct {
 
 func Handler(w http.ResponseWriter,
 	r *http.Request) {
+	switch r.URL.Path {
+	case "/":
+		if r.Method != http.MethodGet {
+			http.Error(w, "405 | Method not allowed: Use GET", http.StatusBadRequest)
+		}
+		TemplateRender("index.html", w, nil)
+	case "/ascii-art":
+		if r.Method != http.MethodPost {
+			http.Error(w, "405 | Method not allowed: Use POST", http.StatusBadRequest)
+		}
+		HandleAscii(w, r)
+	case "/about":
+		TemplateRender("about.html", w, nil)
+	default:
+		http.NotFound(w, r)
+		return
+
+	}
 
 }
 
@@ -22,8 +40,7 @@ func HandleAscii(w http.ResponseWriter, r *http.Request) {
 	}
 	input := r.FormValue("userinput")
 	banner := r.FormValue("banner")
-	if !ValideInput(input) {
-		http.Error(w, "400 | Bad Request: Invalid Input. Input must be printable ascii-character in range 32-126", http.StatusBadRequest)
+	if !ValidateInput(w, input) {
 		return
 	}
 	Ascii_art, err := ProcesAscii(input, banner)
