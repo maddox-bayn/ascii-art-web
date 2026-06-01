@@ -4,6 +4,8 @@
         <title>Go Template</title>
         <meta charset="UTF-8">
         <link rel="stylesheet" type="text/css" href="/statics/style.css">
+        <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/128/3308/3308395.png" type="image/x-icon">
+
     </head>
     <body>
         <center>
@@ -16,7 +18,7 @@
                     <option value="thinkertoy" {{if eq .Banner "thinkertoy"}} selected {{end}}>thinkertoy</option>
                 </select>
                 <div>
-                    <input type="submit" role="checkbox" value="Generate">
+                    <input type="submit" value="Generate">
                     <a href="/">
                         Clear
                     </a>
@@ -24,12 +26,10 @@
             </form>
 
             {{ if .Ascii_art }}
-            <div>
-                <pre>{{ .Ascii_art }}</pre>
-            </div>
+            <pre class="ascii-output">{{ .Ascii_art }}</pre>
             {{end}}
 
-            <a href="about">About</a>
+            <p><a href="about">About</a></p>
         </center>
     </body>
 
