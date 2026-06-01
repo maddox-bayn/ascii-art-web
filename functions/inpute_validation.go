@@ -18,10 +18,12 @@ func ValideInput(input string) bool {
 
 func ValidateInput(w http.ResponseWriter, input string) bool {
 	if input == "" {
-		http.
+		http.Error(w, "filed should not be empty", http.StatusBadRequest)
+		return false
 	}
 	if !ValideInput(input) {
 		http.Error(w, "400 | Bad Request: Invalid Input. Input must be printable ascii-character in range 32-126", http.StatusBadRequest)
 		return false
 	}
+	return true
 }

@@ -1,4 +1,10 @@
 body {
-    background-image: url('style/bi.pg');
+    font-family: Arial, sans-serif;
+    background-image: url('statics/style');
     background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: rgba(0, 0, 0, 0.514);
+    background-blend-mode: darken;
+    color: #fff;
 }

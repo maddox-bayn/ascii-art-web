@@ -3,27 +3,34 @@
     <head>
         <title>Go Template</title>
         <meta charset="UTF-8">
-        <link rel="stylesheet" type="text/css" href="statics/style.css">
+        <link rel="stylesheet" type="text/css" href="/statics/style.css">
     </head>
     <body>
         <center>
              <h2>ASCII-ART GENERATOR</h2><BR></BR>
             <form action="/ascii-art" method="post">
-                <textarea name="userinput" id="browserdata" placeholder="Enter text to be generated">{{.Input}}</textarea><br><br>
+                <textarea name="userinput" id="browserdata" maxlength="1000" required placeholder="Enter text to be generated">{{.Input}}</textarea><br>
                 <select name="banner" id="banner">
                     <option value="standard" {{if eq .Banner  "standard"}} selected {{end}}>standard</option>
                     <option value="shadow" {{if eq .Banner  "shadow"}} selected {{end}}>shadow</option>
                     <option value="thinkertoy" {{if eq .Banner "thinkertoy"}} selected {{end}}>thinkertoy</option>
                 </select>
-                <input type="submit" value="submit">
+                <div>
+                    <input type="submit" role="checkbox" value="Generate">
+                    <a href="/">
+                        Clear
+                    </a>
+                </div>
             </form>
 
             {{ if .Ascii_art }}
-            <div style="background: #222; color: #0f0; padding: 15px; overflow-x: auto; font-family: monospace;">
+            <div>
                 <pre>{{ .Ascii_art }}</pre>
             </div>
             {{end}}
+
             <a href="about">About</a>
         </center>
     </body>
+
 </html>
