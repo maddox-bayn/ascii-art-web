@@ -30,13 +30,20 @@ textarea#browserdata {
 select#banner {
     padding: 10px 20px;
     margin: 15px 0;
-    background-color: #222;
-    color: #fff;
-    border: 1px solid #fff;
-    border-radius: 4px;
+    background-color:rgba(255, 255, 255, 0.1);
+    border: 1px solid #912564;
+    border-radius: 10px;
     font-size: 14px;
+    width: 50%
+}
+select, ::picker(select) {
+  appearance: base-select;
 }
 
+/* Now you can style option tags reliably, including hovers */
+select option {
+  background: rgba(255, 255, 255, 0.1);
+}
 /* Target your "Generate" submit button */
 input[type="submit"] {
     background-color: #912564; 
@@ -50,7 +57,7 @@ input[type="submit"] {
 }
 
 input[type="submit"]:hover {
-    background-color: #45a049; /* Darkens the button slightly on mouse hover */
+    background-color: #912564; /* Darkens the button slightly on mouse hover */
 }
 
 /* Target the <pre> box where your generated ASCII banner displays */
