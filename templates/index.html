@@ -8,29 +8,26 @@
 
     </head>
     <body>
-        <center>
-             <h2>ASCII-ART GENERATOR</h2><BR></BR>
-            <form action="/ascii-art" method="post">
-                <textarea name="userinput" id="browserdata" maxlength="1000" required placeholder="Enter text to be generated">{{.Input}}</textarea><br>
-                <select name="banner" id="banner">
-                    <option value="standard" {{if eq .Banner  "standard"}} selected {{end}}>standard</option>
-                    <option value="shadow" {{if eq .Banner  "shadow"}} selected {{end}}>shadow</option>
-                    <option value="thinkertoy" {{if eq .Banner "thinkertoy"}} selected {{end}}>thinkertoy</option>
-                </select>
-                <div>
-                    <input type="submit" value="Generate">
-                    <a href="/">
-                        Clear
-                    </a>
-                </div>
-            </form>
+        <form action="/ascii-art" method="post">
+            <a href="/">
+                <h2>ASCII-ART GENERATOR</h2>
+            </a>
+            <textarea name="userinput" id="browserdata" maxlength="1000" required placeholder="Enter text to be generated">{{.Input}}</textarea>
+            <select name="banner" id="banner">
+                <option value="standard" {{if eq .Banner  "standard"}} selected {{end}}>standard</option>
+                <option value="shadow" {{if eq .Banner  "shadow"}} selected {{end}}>shadow</option>
+                <option value="thinkertoy" {{if eq .Banner "thinkertoy"}} selected {{end}}>thinkertoy</option>
+            </select>
+            <div class="button-container">
+                <input type="submit" value="Generate">
+                <input type="reset" value="Clear">
+            </div>
+        </form>
+        {{ if .Ascii_art }}
+        <pre class="ascii-output">{{ .Ascii_art }}</pre>
+        {{end}}
 
-            {{ if .Ascii_art }}
-            <pre class="ascii-output">{{ .Ascii_art }}</pre>
-            {{end}}
-
-            <p><a href="about">About</a></p>
-        </center>
+        <p><a href="about">About</a></p>
     </body>
 
 </html>
