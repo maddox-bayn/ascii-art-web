@@ -15,12 +15,22 @@ func Handler(w http.ResponseWriter,
 	switch r.URL.Path {
 	case "/":
 		if r.Method != http.MethodGet {
-			http.Error(w, "405 | Method not allowed: Use GET", http.StatusBadRequest)
+			http.Error(
+				w,
+				"Method Not Allowed",
+				http.StatusMethodNotAllowed,
+			)
+			return
 		}
 		TemplateRender("index.html", w, nil)
 	case "/ascii-art":
 		if r.Method != http.MethodPost {
-			http.Error(w, "405 | Method not allowed: Use POST", http.StatusBadRequest)
+			http.Error(
+				w,
+				"Method Not Allowed",
+				http.StatusMethodNotAllowed,
+			)
+			return
 		}
 		HandleAscii(w, r)
 	case "/about":
@@ -45,7 +55,12 @@ func HandleAscii(w http.ResponseWriter, r *http.Request) {
 	}
 	Ascii_art, err := ProcesAscii(input, banner)
 	if err != nil {
-		http.Error(w, "500 Internal Sever Error: ", http.StatusInternalServerError)
+		http.Error(
+			w,
+			"500 Internal Server Error",
+			http.StatusInternalServerError,
+		)
+		return
 	}
 	data := PageData{
 		Input:     input,

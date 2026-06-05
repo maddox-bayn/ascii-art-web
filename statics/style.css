@@ -10,6 +10,7 @@ body {
     align-items: center;
     justify-content: start;
     color: #fff;
+    min-height: 100vh;
 }
 
 form {
@@ -33,6 +34,7 @@ textarea#browserdata {
     width: 50%;
     font-family: monospace;
     resize: none;
+    padding: 14px;
 }
 
 
@@ -55,7 +57,7 @@ select#banner option {
 }
 
 .ascii-output {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0);
     color: #fff;
     border: 3px solid #912564;
     border-radius: 20px;
@@ -90,3 +92,16 @@ input[type="submit"], input[type="reset"] {
       
 }
 
+input[type="submit"]:hover, input[type="reset"]:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    form {
+        width: 90%;
+    }
+
+    select#banner, textarea#browserdata {
+        width: 90%;
+    }
+}

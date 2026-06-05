@@ -12,7 +12,7 @@
             <a href="/">
                 <h2>ASCII-ART GENERATOR</h2>
             </a>
-            <textarea name="userinput" id="browserdata" maxlength="1000" required placeholder="Enter text to be generated"></textarea>
+            <textarea name="userinput" id="browserdata" maxlength="1000" required placeholder="Enter text to be generated">{{.Input}}</textarea>
             <select name="banner" id="banner">
                 <option value="standard" {{if eq .Banner  "standard"}} selected {{end}}>standard</option>
                 <option value="shadow" {{if eq .Banner  "shadow"}} selected {{end}}>shadow</option>
