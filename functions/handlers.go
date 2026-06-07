@@ -4,6 +4,7 @@ import (
 	"net/http"
 )
 
+// template definition of user data
 type PageData struct {
 	Input     string
 	Ascii_art string
