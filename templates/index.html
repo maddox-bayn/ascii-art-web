@@ -18,15 +18,20 @@
                 <option value="shadow" {{if eq .Banner  "shadow"}} selected {{end}}>shadow</option>
                 <option value="thinkertoy" {{if eq .Banner "thinkertoy"}} selected {{end}}>thinkertoy</option>
             </select>
+            <select name="fileformat" id="fileformat">
+                <option value=".txt">Text (.txt)</option>
+                <option value=".csv">Commma Seperated Value (.csv)</option>
+                <option value=".md">Mark Down (.md)</option>
+            </select>
             <div class="button-container">
                 <input type="submit" value="Generate">
                 <input type="reset" value="Clear">
+                <input type="submit" value="Download" name="download">
             </div>
         </form>
-        
+        {{if .Ascii_art}}
         <pre class="ascii-output">{{ .Ascii_art }}</pre>
-        
-
+        {{end}}
         <p><a href="about">About</a></p>
     </body>
  

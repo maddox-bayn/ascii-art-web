@@ -1,0 +1,13 @@
+# ignore git version control system
+.git
+.gitignore
+
+# ignore cmds.sh file
+cmds.sh
+
+# ignore docker file
+Dockerfile
+.dockerignore
+
+# ignore Readme.md since it will not be used
+README.md

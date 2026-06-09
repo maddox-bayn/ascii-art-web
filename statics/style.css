@@ -42,13 +42,30 @@ textarea#browserdata {
 select#banner {
     padding: 10px 20px;
     color: #fff;
-    margin: 15px 0;
+    margin: 8px 0;
     background-color:rgba(255, 255, 255, 0.1);
     border: 1px solid #912564;
     border-radius: 10px;
     font-size: 14px;
     width: 50%;
     text-align: center;
+}
+
+select#fileformat {
+    padding: 10px 20px;
+    color: #fff;
+    margin: 8px 0;
+    background-color:rgba(255, 255, 255, 0.1);
+    border: 1px solid #912564;
+    border-radius: 10px;
+    font-size: 14px;
+    width: 50%;
+    text-align: center;
+}
+
+select#fileformat option {
+    background-color: #2b2b2b; 
+    color: #ffffff;            
 }
 
 select#banner option {
