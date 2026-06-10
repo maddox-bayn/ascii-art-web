@@ -35,6 +35,7 @@ textarea#browserdata {
     font-family: monospace;
     resize: none;
     padding: 14px;
+    font-size: 16px;
 }
 
 

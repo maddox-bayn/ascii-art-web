@@ -25,12 +25,20 @@
             </select>
             <div class="button-container">
                 <input type="submit" value="Generate">
-                <input type="reset" value="Clear">
                 <input type="submit" value="Download" name="download">
+                <input type="submit" onclick="magicCopyRoutine()" value="Copy Art"></input>
             </div>
         </form>
+
+        <script>
+            function magicCopyRoutine() {
+                var text = document.getElementById("ascii").innerText;
+                navigator.clipboard.writeText(text);
+                alert("Text copied to clipboard!");
+            }
+        </script>
         {{if .Ascii_art}}
-        <pre class="ascii-output">{{ .Ascii_art }}</pre>
+        <pre class="ascii-output" id="ascii">{{ .Ascii_art }}</pre>
         {{end}}
         <p><a href="about">About</a></p>
     </body>
