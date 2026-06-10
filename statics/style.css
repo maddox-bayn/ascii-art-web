@@ -119,7 +119,17 @@ input[type="submit"]:hover, input[type="reset"]:hover {
         width: 90%;
     }
 
-    select#banner, textarea#browserdata {
+    select#banner, textarea#browserdata, .ascii-output  {
+        width: 90%;
+    }
+}
+
+@media (min-width: 200px) and (max-width: 1005px){
+    form {
+        width: 90%;
+    }
+
+    select#banner, textarea#browserdata, .ascii-output  {
         width: 90%;
     }
 }
