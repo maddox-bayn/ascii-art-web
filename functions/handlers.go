@@ -1,6 +1,7 @@
 package functions
 
 import (
+	"fmt"
 	"net/http"
 )
 
@@ -51,6 +52,7 @@ func HandleAscii(w http.ResponseWriter, r *http.Request) {
 	}
 	input := r.FormValue("userinput")
 	banner := r.FormValue("banner")
+	download := r.FormValue("download")
 	if !ValidateInput(w, input) {
 		return
 	}
@@ -68,5 +70,15 @@ func HandleAscii(w http.ResponseWriter, r *http.Request) {
 		Banner:    banner,
 		Ascii_art: Ascii_art,
 	}
-	TemplateRender("index.html", w, data)
+	if download != "" {
+		extention := r.FormValue("fileformat")
+		w.Header().Set("Content-Type", "text/plain")
+		w.Header().Set("Content-Disposition", "attachment; filename=ascii-art"+extention)
+		w.Header().Set("COntent-Lenght", fmt.Sprint(len(data.Ascii_art)))
+		w.Write([]byte(data.Ascii_art))
+		fmt.Println(len(data.Ascii_art))
+	} else {
+		TemplateRender("index.html", w, data)
+	}
+
 }
