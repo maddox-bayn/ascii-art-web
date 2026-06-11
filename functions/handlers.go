@@ -80,5 +80,4 @@ func HandleAscii(w http.ResponseWriter, r *http.Request) {
 	} else {
 		TemplateRender("index.html", w, data)
 	}
-
 }

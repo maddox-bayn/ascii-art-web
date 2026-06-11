@@ -8,8 +8,14 @@ import (
 // render template for hmtl file
 func TemplateRender(htmlfile string, w http.ResponseWriter, data any) {
 
-	var tmpl *template.Template
-
-	tmpl = template.Must(tmpl.ParseFiles("templates/"+htmlfile))
-	tmpl.Execute(w, data)
+	//also handle internal server error incases where code may break
+	tmpl, err := template.ParseFiles("template/" + htmlfile)
+	if err != nil {
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+	err = tmpl.Execute(w, data)
+	if err != nil {
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+	}
 }
