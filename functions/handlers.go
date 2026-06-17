@@ -12,62 +12,6 @@ type PageData struct {
 	Banner    string
 }
 
-package functions
-
-import (
-	"errors"
-	"fmt"
-	"os"
-	"strings"
-)
-
-func LoadBanner(bannerFile string) ([][]string, error) {
-	// loadbanner
-	data, err := os.ReadFile(fmt.Sprintf("banners/%s.txt", bannerFile))
-	if err != nil {
-		return nil, errors.New("error with banner file")
-	}
-
-	// remove first index
-	orstring := string(data)[1:]
-	// get each character as string
-	splitedChar := strings.Split(orstring, "\n\n")
-
-	asciiTable := make([][]string, 95)
-	for i := 0; i < len(asciiTable); i++ {
-		asciiTable[i] = strings.Split(splitedChar[i], "\n")
-	}
-	return asciiTable, nil
-}
-
-func IsValidate(text string) error {
-	text = strings.ReplaceAll(text, "\r\n", "")
-	text = strings.ReplaceAll(text, "\n", "")
-	for _, r := range text {
-		if r < 32 || r > 126 {
-			return errors.New("character not in range")
-		}
-	}
-	return nil
-}
-
-func HandleAscii(text string, asciiTable [][]string) (string, error) {
-	text = strings.ReplaceAll(text, "\r\n", "\n")
-	splitedText := strings.Split(text, "\n")
-
-	var b strings.Builder
-	for _, word := range splitedText {
-		for i := 0; i < 8; i++ {
-			for _, r := range word {
-				b.WriteString(asciiTable[r-32][i])
-			}
-			b.WriteString("\n")
-		}
-	}
-	return b.String(), nil
-}
-
-
 func Handler(w http.ResponseWriter,
 	r *http.Request) {
 	switch r.URL.Path {
