@@ -1,4 +1,4 @@
-package functions
+package ascii
 
 import (
 	"fmt"
@@ -7,7 +7,7 @@ import (
 )
 
 func ProcesAscii(input string, banner string) (string, error) {
-	ascii_lines, err := preloadBanner(banner)
+	ascii_lines, err := PreloadBanner(banner)
 	if err != nil {
 		return "error", err
 	}
@@ -16,23 +16,6 @@ func ProcesAscii(input string, banner string) (string, error) {
 	return drawASCII(input, asciiTable), nil
 }
 
-func preloadBanner(banner string) ([]string, error) {
-	bdataasbyte, err := os.ReadFile("banners/" + banner + ".txt")
-	if err != nil {
-		return nil, fmt.Errorf("Internal sever error %e", err)
-	}
-	bannerdata := string(bdataasbyte)[1:]
-	ascii_lines := strings.Split(bannerdata, "\n\n")
-	return ascii_lines, nil
-}
-
-func renderASCIIto2D(ascii_lines []string) [][]string {
-	asciiTable := make([][]string, 95)
-	for i := range ascii_lines {
-		asciiTable[i] = strings.Split(ascii_lines[i], "\n")
-	}
-	return asciiTable
-}
 
 func drawASCII(input string, asciiTable [][]string) string {
 	var b strings.Builder

@@ -1,4 +1,4 @@
-package functions
+package ascii
 
 import (
 	"fmt"
@@ -36,6 +36,14 @@ func Handler(w http.ResponseWriter,
 		}
 		HandleAscii(w, r)
 	case "/about":
+		if r.Method != http.MethodGet {
+			http.Error(
+				w,
+				"Method Not Allowed",
+				http.StatusMethodNotAllowed,
+			)
+			return
+		}
 		TemplateRender("about.html", w, nil)
 	default:
 		http.NotFound(w, r)
@@ -47,7 +55,7 @@ func Handler(w http.ResponseWriter,
 
 func HandleAscii(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "405 | Method Not Allowed: Use POST: ", http.StatusInternalServerError)
+		http.Error(w, "405 | Method Not Allowed: Use POST: ", http.StatusMethodNotAllowed)
 		return
 	}
 	input := r.FormValue("userinput")
@@ -74,9 +82,8 @@ func HandleAscii(w http.ResponseWriter, r *http.Request) {
 		extention := r.FormValue("fileformat")
 		w.Header().Set("Content-Type", "text/plain")
 		w.Header().Set("Content-Disposition", "attachment; filename=ascii-art"+extention)
-		w.Header().Set("COntent-Lenght", fmt.Sprint(len(data.Ascii_art)))
+		w.Header().Set("Content-Length", fmt.Sprint(len(data.Ascii_art)))
 		w.Write([]byte(data.Ascii_art))
-		fmt.Println(len(data.Ascii_art))
 	} else {
 		TemplateRender("index.html", w, data)
 	}

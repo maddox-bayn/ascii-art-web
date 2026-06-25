@@ -1,11 +1,11 @@
-package functions
+package ascii
 
 import (
 	"net/http"
 	"strings"
 )
 
-func ValideInput(input string) bool {
+func validInput(input string) bool {
 	input = strings.ReplaceAll(input, "\r", "")
 	input = strings.ReplaceAll(input, "\n", "")
 	for _, char := range input {
@@ -21,7 +21,11 @@ func ValidateInput(w http.ResponseWriter, input string) bool {
 		http.Error(w, "filed should not be empty", http.StatusBadRequest)
 		return false
 	}
-	if !ValideInput(input) {
+	if len(input) > 1000 {
+		http.Error(w, "413 | The input must contain under 1000 characters.", http.StatusRequestEntityTooLarge)
+		return false
+	}
+	if !validInput(input) {
 		http.Error(w, "400 | Bad Request: Invalid Input. Input must be printable ascii-character in range 32-126", http.StatusBadRequest)
 		return false
 	}
