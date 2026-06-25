@@ -10,7 +10,7 @@ var Tmpl *template.Template
 // render template for hmtl file
 func TemplateRender(htmlfile string, w http.ResponseWriter, data any) {
 	//also handle internal server error incases where code may break
-	err := Tmpl.Execute(w, data)
+	err := Tmpl.ExecuteTemplate(w, htmlfile, data)
 	if err != nil {
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 		return

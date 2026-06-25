@@ -8,12 +8,15 @@ import (
 	"net/http"
 )
 
-var Ascii_table map[string][][]string
-
+// main entry and caller of the program
 func main() {
+	// preload banner into map[string][][]string at the start of the program and log error if not nil
+	err := ft.PreloadBanner()
+	if err != nil {
+		log.Fatal(err)
+	}
 	// render template files at start of the program
 	ft.Tmpl = template.Must(template.ParseFiles("templates/index.html", "templates/about.html"))
-	// main entry and caller of the program
 	fileServer := http.FileServer(http.Dir("./statics"))
 	http.Handle("/statics/", http.StripPrefix("/statics/", fileServer))
 	http.HandleFunc("/", ft.Handler)

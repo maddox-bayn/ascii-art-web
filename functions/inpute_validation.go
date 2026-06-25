@@ -4,8 +4,9 @@ import (
 	"net/http"
 	"strings"
 )
-
+// helper func to check if input is within the range of printable standard ascii char from 32 to 126
 func validInput(input string) bool {
+	// remove newline or any browser formate line correct range 
 	input = strings.ReplaceAll(input, "\r", "")
 	input = strings.ReplaceAll(input, "\n", "")
 	for _, char := range input {
@@ -15,7 +16,7 @@ func validInput(input string) bool {
 	}
 	return true
 }
-
+// function to validate input
 func ValidateInput(w http.ResponseWriter, input string) bool {
 	if input == "" {
 		http.Error(w, "filed should not be empty", http.StatusBadRequest)

@@ -12,6 +12,7 @@ type PageData struct {
 	Banner    string
 }
 
+// Router traffic used for incomming path
 func Handler(w http.ResponseWriter,
 	r *http.Request) {
 	switch r.URL.Path {
@@ -52,12 +53,14 @@ func Handler(w http.ResponseWriter,
 	}
 
 }
-
+// handler for the /ascii-art path for render ascii re
 func HandleAscii(w http.ResponseWriter, r *http.Request) {
+	// checking method because form return form 
 	if r.Method != http.MethodPost {
 		http.Error(w, "405 | Method Not Allowed: Use POST: ", http.StatusMethodNotAllowed)
 		return
 	}
+	// getting formvalue from the request form 
 	input := r.FormValue("userinput")
 	banner := r.FormValue("banner")
 	download := r.FormValue("download")
@@ -73,11 +76,13 @@ func HandleAscii(w http.ResponseWriter, r *http.Request) {
 		)
 		return
 	}
+	// instance of the page data to be reptesented
 	data := PageData{
 		Input:     input,
 		Banner:    banner,
 		Ascii_art: Ascii_art,
 	}
+	// if download needed, get the filetype and extention and set response header if not render template
 	if download != "" {
 		extention := r.FormValue("fileformat")
 		w.Header().Set("Content-Type", "text/plain")
