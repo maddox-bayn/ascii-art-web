@@ -5,6 +5,10 @@ import (
 )
 
 func ProcesAscii(input string, banner string) (string, error) {
+	//check if banner has any internal error
+	if _, ok := Ascii_table[banner]; !ok {
+		return "", errors.New("Internal Server Error")
+	}
 	// return the ascii art representation from the the draw function
 	return drawASCII(input, Ascii_table[banner]), nil
 }
