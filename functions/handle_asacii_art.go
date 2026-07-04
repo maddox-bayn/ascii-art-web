@@ -1,6 +1,7 @@
 package ascii
 
 import (
+	"errors"
 	"strings"
 )
 
